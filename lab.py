@@ -3,10 +3,6 @@ import json
 import math
 
 
-def todo(name):
-    raise NotImplementedError(f"Complete {name} in lab.py · 请在 lab.py 补全 {name}")
-
-
 def dot(a, b):
     return sum(x*y for x, y in zip(a, b, strict=True))
 
@@ -39,8 +35,7 @@ def lab11(rng):
     hook = edit = erase([2, -1], r)
     for _ in range(3):
         hook = erase(add(hook, add(write(map(math.tanh, hook)), b)), r)
-        # TODO bias · See README.md for the exercise.
-        edit = add(edit, add(erase(write(map(math.tanh, edit)), r), todo("bias")))
+        edit = add(edit, add(erase(write(map(math.tanh, edit)), r), erase(b, r)))
     return dict(projected=correct, unedited_bias=unedited_bias,
                 hook=hook, edit=edit, discrepancy=math.dist(hook, edit))
 
